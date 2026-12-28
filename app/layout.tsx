@@ -1,34 +1,29 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { Barra } from "@/componentes/Barra";
+import "./estilos.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const letra = Geist({ variable: "--letra", subsets: ["latin"] });
+const numeros = Geist_Mono({ variable: "--letra-numeros", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Plan Maestro de Producción (MPS) — Guía Educativa Interactiva",
+  title: { default: "Operaciones: del inventario al plan de producción", template: "%s · Operaciones" },
   description:
-    "Aprende sobre el Plan Maestro de Producción (MPS): qué es, cómo funciona, su jerarquía dentro de la planeación de producción y practica con un simulador educativo interactivo.",
+    "Clasifica un inventario con el análisis ABC, planifica qué producir cada semana con el plan maestro de producción y practica con ejercicios que se corrigen solos.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Raiz({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="es" className={`${letra.variable} ${numeros.variable}`}>
+      <body>
+        <a className="saltar" href="#contenido">Ir al contenido</a>
+        <Barra />
+        <main id="contenido">{children}</main>
+        <footer className="pie">
+          <p>Operaciones · Gerencia de Operaciones</p>
+          <p>Los datos que escribes se quedan en este navegador.</p>
+        </footer>
+      </body>
     </html>
   );
 }
